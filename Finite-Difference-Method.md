@@ -1,5 +1,3 @@
-# Finite-Difference Method
-
 ## Introduction
 
 The finite-difference method (FDM) is one of the most widely used numerical approaches for solving partial differential equations in wave propagation problems. Its main idea is to replace the continuous spatial and temporal derivatives of the governing equation by discrete approximations defined on a grid.
