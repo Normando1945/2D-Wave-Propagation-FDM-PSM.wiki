@@ -1,19 +1,19 @@
-# Pseudo-Spectral Method
-
-## Introduction
+## 1. Introduction
 
 The pseudo-spectral method (PSM) is a high-accuracy numerical technique for solving partial differential equations, especially when accurate spatial derivatives are required. Instead of approximating derivatives by local finite differences, the pseudo-spectral approach computes them in the Fourier domain.
 
 In this repository, the pseudo-spectral method is used to improve the spatial accuracy of the 2D wave propagation simulation.
 
-## Governing Equation
+<img width="1000" height="750" alt="image" src="https://github.com/user-attachments/assets/b290b5c4-3e77-49c1-84a9-3e2397b7d3f2" />
+
+
+## 2. Governing Equation
 
 The 2D scalar wave equation is:
 
 $$
 \frac{\partial^2 u(x,z,t)}{\partial t^2}
-=
-c^2(x,z)
+= c^2(x,z)
 \left(
 \frac{\partial^2 u(x,z,t)}{\partial x^2}
 +
@@ -29,7 +29,7 @@ where:
 - $c(x,z)$ is the wave velocity
 - $s(x,z,t)$ is the source term
 
-## Main Idea of the Pseudo-Spectral Method
+## 3. Main Idea of the Pseudo-Spectral Method
 
 The key idea is that differentiation in physical space becomes multiplication in Fourier space.
 
@@ -40,8 +40,7 @@ $$
 \left[
 \frac{\partial u}{\partial x}
 \right]
-=
-ik_x \hat{u}
+= ik_x \hat{u}
 $$
 
 $$
@@ -49,8 +48,7 @@ $$
 \left[
 \frac{\partial^2 u}{\partial x^2}
 \right]
-=
--k_x^2 \hat{u}
+= -k_x^2 \hat{u}
 $$
 
 Similarly, in the $z$ direction:
@@ -60,8 +58,7 @@ $$
 \left[
 \frac{\partial^2 u}{\partial z^2}
 \right]
-=
--k_z^2 \hat{u}
+= -k_z^2 \hat{u}
 $$
 
 Thus, the Laplacian in Fourier space is:
@@ -71,18 +68,16 @@ $$
 \left[
 \nabla^2 u
 \right]
-=
--(k_x^2 + k_z^2)\hat{u}
+= -(k_x^2 + k_z^2)\hat{u}
 $$
 
-## Spatial Derivatives in Fourier Space
+## 4. Spatial Derivatives in Fourier Space
 
 The second spatial derivatives are obtained as:
 
 $$
 \frac{\partial^2 u}{\partial x^2}
-=
-\mathcal{F}^{-1}
+= \mathcal{F}^{-1}
 \left[
 -k_x^2 \hat{u}
 \right]
@@ -90,8 +85,7 @@ $$
 
 $$
 \frac{\partial^2 u}{\partial z^2}
-=
-\mathcal{F}^{-1}
+= \mathcal{F}^{-1}
 \left[
 -k_z^2 \hat{u}
 \right]
@@ -101,14 +95,13 @@ and therefore:
 
 $$
 \nabla^2 u
-=
-\mathcal{F}^{-1}
+= \mathcal{F}^{-1}
 \left[
 -(k_x^2 + k_z^2)\hat{u}
 \right]
 $$
 
-## Time Discretization
+## 5. Time Discretization
 
 The pseudo-spectral method in this context usually combines:
 
@@ -123,52 +116,28 @@ $$
 \frac{u^{n+1} - 2u^{n} + u^{n-1}}{\Delta t^2}
 $$
 
-## Discrete Update Equation
+## 6. Discrete Update Equation
 
 Using the pseudo-spectral representation of the Laplacian, the time-marching equation becomes:
 
 $$
 u^{n+1}
-=
-2u^{n}
--
-u^{n-1}
-+
-\Delta t^2 \, c^2(x,z)\,\nabla^2 u^{n}
-+
-\Delta t^2 s^{n}
+= 2u^{n} - u^{n-1} + \Delta t^2 \, c^2(x,z)\,\nabla^2 u^{n} + \Delta t^2 s^{n}
 $$
 
 where the Laplacian is computed by:
 
 $$
-\nabla^2 u^{n}
-=
-\mathcal{F}^{-1}
-\left[
--(k_x^2 + k_z^2)\hat{u}^{n}
-\right]
+\nabla^2 u^{n} = \mathcal{F}^{-1}\left[-(k_x^2 + k_z^2)\hat{u}^{n}\right]
 $$
 
 Thus, the full update can be written as:
 
 $$
-u^{n+1}
-=
-2u^{n}
--
-u^{n-1}
-+
-\Delta t^2 \, c^2(x,z)\,
-\mathcal{F}^{-1}
-\left[
--(k_x^2 + k_z^2)\hat{u}^{n}
-\right]
-+
-\Delta t^2 s^{n}
+u^{n+1} = 2u^{n}-u^{n-1}+\Delta t^2 \, c^2(x,z)\,\mathcal{F}^{-1}\left[-(k_x^2 + k_z^2)\hat{u}^{n}\right]+\Delta t^2 s^{n}
 $$
 
-## Numerical Procedure
+## 7. Numerical Procedure
 
 At each time step, the method proceeds conceptually as follows:
 
@@ -177,26 +146,26 @@ At each time step, the method proceeds conceptually as follows:
 3. Apply the inverse Fourier transform
 4. Update the wavefield in time using the explicit time-stepping formula
 
-## Why It Is Called Pseudo-Spectral
+## 8. Why It Is Called Pseudo-Spectral
 
 The method is called *pseudo-spectral* because the solution is represented on a grid in physical space, but the spatial derivatives are computed using spectral operations in Fourier space.
 
 This combines the convenience of grid-based methods with the high accuracy of spectral differentiation.
 
-## Advantages of the Pseudo-Spectral Method
+## 9. Advantages of the Pseudo-Spectral Method
 
 - very high spatial accuracy
 - reduced numerical dispersion compared with low-order finite differences
 - efficient implementation using FFT algorithms
 - excellent for smooth wavefields and periodic-type numerical formulations
 
-## Limitations
+## 10. Limitations
 
 - usually assumes periodicity in the spectral transform unless special boundary treatments are introduced
 - may be less straightforward near complex boundaries
 - still requires appropriate time-step selection for stability
 
-## Stability Considerations
+## 11. Stability Considerations
 
 Although the spatial derivatives are computed spectrally, the time integration remains explicit in many implementations. Therefore, the time step must still satisfy a stability restriction depending on:
 
@@ -206,7 +175,7 @@ Although the spatial derivatives are computed spectrally, the time integration r
 
 In practice, $\Delta t$ must be selected carefully to avoid numerical instability.
 
-## Comparison with Finite Differences
+## 12. Comparison with Finite Differences
 
 Compared with standard finite-difference methods:
 
@@ -215,6 +184,6 @@ Compared with standard finite-difference methods:
 - it can better reduce dispersion errors
 - however, it may be more sensitive to boundary treatment and model assumptions
 
-## Final Remark
+## 13. Final Remark
 
 The pseudo-spectral method is especially valuable in wave propagation problems because of its excellent spatial accuracy. In educational terms, it provides a powerful example of how Fourier analysis can be used not only for signal processing, but also for solving differential equations numerically.
