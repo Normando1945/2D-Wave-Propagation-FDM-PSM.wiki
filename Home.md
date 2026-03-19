@@ -4,6 +4,7 @@ This wiki contains the theoretical background of the two main numerical methods 
 
 ## Pages
 
+- [[Greens-Function|Greens-Function]]
 - [[Finite-Difference-Method|Finite-Difference Method]]
 - [[Pseudo-Spectral-Method|Pseudo-Spectral Method]]
 
