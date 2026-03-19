@@ -4,8 +4,8 @@ This wiki contains the theoretical background of the two main numerical methods 
 
 ## Pages
 
-- [Finite-Difference Method](../../wiki/Finite-Difference-Method)
-- [Pseudo-Spectral Method](../../wiki/Pseudo-Spectral-Method)
+- [[Finite-Difference-Method|Finite-Difference Method]]
+- [[Pseudo-Spectral-Method|Pseudo-Spectral Method]]
 
 ## Main Repository
 
