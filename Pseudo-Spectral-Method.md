@@ -4,8 +4,15 @@ The pseudo-spectral method (PSM) is a high-accuracy numerical technique for solv
 
 In this repository, the pseudo-spectral method is used to improve the spatial accuracy of the 2D wave propagation simulation.
 
-<img width="1000" height="750" alt="image" src="https://github.com/user-attachments/assets/b290b5c4-3e77-49c1-84a9-3e2397b7d3f2" />
 
+---
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/b290b5c4-3e77-49c1-84a9-3e2397b7d3f2" alt="Finite difference schemes" width="60%">
+</p>
+
+
+
+---
 
 ## 2. Governing Equation
 
