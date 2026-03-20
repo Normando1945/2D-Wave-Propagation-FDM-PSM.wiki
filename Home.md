@@ -6,7 +6,7 @@ This wiki contains the theoretical background of the two main numerical methods 
 
 - [[1. Greens-Function|1. Greens-Function]]
 - [[2. Velocity Field|2. Velocity Field]]
-- [[3. Finite-Difference-Method|2. Finite-Difference Method]]
+- [[3. Finite-Difference-Method|3. Finite-Difference Method]]
 - [[4. Pseudo-Spectral-Method|3. Pseudo-Spectral Method]]
 
 ## Main Repository
