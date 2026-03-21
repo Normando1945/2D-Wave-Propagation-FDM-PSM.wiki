@@ -7,6 +7,7 @@ This wiki contains the theoretical background of the two main numerical methods 
 - [[1. Greens-Function|1. Greens-Function]]
   - [[1.1. Von Neumann Analysis|1.1. Von Neumann Analysis]]
   - [[1.2. Velocity Field|1.2. Velocity Field]]
+  - [[1.3. Improving numerical accuracy|1.3. Improving numerical accuracy]]
   
 - [[3. Finite-Difference-Method|3. Finite-Difference Method]]
 - [[4. Pseudo-Spectral-Method|4. Pseudo-Spectral Method]]
