@@ -1,4 +1,4 @@
-# 2D-Wave-Propagation-FDM-PSM Wiki
+## 2D-Wave-Propagation-FDM-PSM Wiki
 
 This wiki presents the theoretical background of the main numerical methods related to 2D wave propagation modeling and discussed throughout this repository.
 
